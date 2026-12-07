@@ -775,6 +775,32 @@ firebase deploy --only firestore:rules
    а создавать запись — только от своего имени (`uid` в новой записи
    обязан совпадать с `uid` того, кто её отправляет).
 
+
+**Почему базу не получилось создать из командной строки.** Я пробовала,
+команда есть и выглядит так:
+
+```powershell
+firebase firestore:databases:create "(default)" --location eur3 --project flutter-app-982b4
+```
+
+Но она упирается в то же самое:
+
+```
+HTTP Error: 403, Cloud Firestore API has not been used
+in project flutter-app-982b4 before or it is disabled
+```
+
+У проекта в Google Cloud **сам сервис Firestore ещё не включён**, а
+включается он только из-под твоего аккаунта Google. Консоль в браузере
+просит вход, а вводить пароли за тебя я не могу и не буду. Поэтому
+первый шаг — твой; всё остальное после него делается командами.
+
+Самый короткий путь — открыть
+[страницу Firestore в консоли Firebase](https://console.firebase.google.com/project/flutter-app-982b4/firestore)
+и нажать «Создать базу данных»: сервис включится сам, по дороге.
+Либо включить только сервис —
+[страница Cloud Firestore API](https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=flutter-app-982b4),
+кнопка «Включить», — и тогда базу можно создать командой выше.
 Правила лежат в [`db/firestore_rules.rules`](db/firestore_rules.rules)
 и подключены в `firebase.json`. Пока база не создана, экран показывает
 не «непонятную ошибку», а подсказку, что базы нет.
