@@ -97,10 +97,7 @@ GitHub, Яндекс, ВКонтакте. После входа показыва
 3. **Удаление администратором на вкладке Firebase** не проверялось
    (нужен вход через Google, у ассистента нет пароля).
 
-4. **Apple-вход** убран по решению владелицы: нужен платный
-   Apple Developer ($99/год).
-
-5. **Тестовые учётки на уборку:** `lab.test@example.com`,
+4. **Тестовые учётки на уборку:** `lab.test@example.com`,
    `probalogin@example.com`, несколько `probe_…@example.com`
    в Supabase; `test.lab@example.com` в Firebase.
 
@@ -138,7 +135,7 @@ GitHub, Яндекс, ВКонтакте. После входа показыва
 |---|---|
 | [`GUIDE.md`](GUIDE.md) | Учебный разбор: технологии, настройка всех сервисов с нуля, разбор кода по файлам, механика хранения данных, таблица ошибок, чеклист |
 | [`INSTRUCTIONS.md`](INSTRUCTIONS.md) | Как запускать, что где настроено, что проверено |
-| [`ANSWERS.md`](ANSWERS.md) | Ответы на вопросы преподавателя (роли, первый вход, файлы в Firebase, Apple) |
+| [`ANSWERS.md`](ANSWERS.md) | Ответы на вопросы преподавателя (роли, первый вход, файлы в Firebase, сортировка и удаление) |
 | [`db/supabase_roles.sql`](db/supabase_roles.sql) | Роли и права Supabase (уже выполнен) |
 | [`db/firebase_rules.json`](db/firebase_rules.json) | Правила доступа Firebase (уже выложены) |
 
