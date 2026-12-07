@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'check_screen.dart';
 import 'firestore_screen.dart';
 import 'http_screen.dart';
+import 'push_screen.dart';
 import 'rx_screen.dart';
 
 /// Третья вкладка: список учебных заданий.
@@ -51,6 +52,12 @@ class LabsTab extends StatelessWidget {
               title: 'Firestore',
               subtitle: 'Вторая база Firebase: свои записи, текст и картинки',
               route: firestoreRoute,
+            ),
+            _LabCard(
+              icon: Icons.notifications_active_outlined,
+              title: 'Пуш-уведомления',
+              subtitle: 'Разрешение, адрес установки и приём сообщений',
+              route: pushRoute,
             ),
           ],
         ),

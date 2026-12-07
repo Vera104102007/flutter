@@ -8,6 +8,7 @@ import 'firebase_tab.dart';
 import 'firestore_screen.dart';
 import 'http_screen.dart';
 import 'labs_tab.dart';
+import 'push_screen.dart';
 import 'rx_screen.dart';
 import 'supabase_tab.dart';
 
@@ -61,6 +62,7 @@ class MyApp extends StatelessWidget {
         httpRoute: (context) => const HttpScreen(),
         rxRoute: (context) => const RxScreen(),
         firestoreRoute: (context) => const FirestoreScreen(),
+        pushRoute: (context) => const PushScreen(),
       },
     );
   }
