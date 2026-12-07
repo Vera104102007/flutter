@@ -2,6 +2,9 @@
   "database": {
     "rules": "db/firebase_rules.json"
   },
+  "firestore": {
+    "rules": "db/firestore_rules.rules"
+  },
   "hosting": {
     "public": "build/web",
     "ignore": [

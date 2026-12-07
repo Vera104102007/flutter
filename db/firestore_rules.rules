@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Правила доступа к Firestore.
+//
+// Firestore по умолчанию либо закрыт полностью, либо (в «тестовом
+// режиме») открыт всему интернету на 30 дней. Ни то ни другое
+// не годится, поэтому права описаны руками.
+//
+// Выложить: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Коллекция записей, которые создаёт экран «Firestore» в приложении.
+    match /posts/{postId} {
+
+      // Читать может любой, кто вошёл в приложение.
+      allow read: if request.auth != null;
+
+      // Создавать — тоже только вошедший, и только от своего имени:
+      // поле uid в новой записи обязано совпадать с uid того,
+      // кто её отправляет. Иначе можно было бы писать за других.
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() <= 2000;
+
+      // Удалять — только свои записи.
+      allow delete: if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+
+      // Править задним числом нельзя никому: в учебном задании
+      // это не нужно, а дыру открывает.
+      allow update: if false;
+    }
+
+    // Всё остальное закрыто.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

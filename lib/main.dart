@@ -5,6 +5,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'check_screen.dart';
 import 'firebase_options.dart';
 import 'firebase_tab.dart';
+import 'firestore_screen.dart';
+import 'http_screen.dart';
+import 'labs_tab.dart';
+import 'rx_screen.dart';
 import 'supabase_tab.dart';
 
 Future<void> main() async {
@@ -40,20 +44,31 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: Colors.blue,
+        useMaterial3: true,
+        // Шрифт берётся из файлов приложения (см. pubspec), а не из
+        // интернета. Иначе там, где закрыт fonts.gstatic.com, текст
+        // не рисуется совсем: поля и кнопки остаются пустыми.
+        fontFamily: 'Roboto',
+      ),
       home: HomeShell(firebaseReady: firebaseReady),
       // Именованные пути: по строке-имени Navigator находит, какой
       // экран построить. Удобно тем, что экран можно открыть из любого
       // места приложения, не создавая его класс руками.
       routes: {
         checkRoute: (context) => const CheckScreen(),
+        httpRoute: (context) => const HttpScreen(),
+        rxRoute: (context) => const RxScreen(),
+        firestoreRoute: (context) => const FirestoreScreen(),
       },
     );
   }
 }
 
-/// Каркас приложения: заголовок и нижнее меню из двух вкладок.
-/// Вкладки независимы: у каждой своя авторизация и своя база данных.
+/// Каркас приложения: заголовок и нижнее меню из трёх вкладок.
+/// Вкладки Supabase и Firebase независимы: у каждой своя авторизация
+/// и своя база данных. Третья вкладка — список учебных заданий.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, required this.firebaseReady});
 
@@ -66,14 +81,19 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  /// Заголовок для каждой вкладки: по порядку, как в нижнем меню.
+  static const _titles = [
+    'Пользователи Supabase',
+    'Пользователи Firebase',
+    'Задания',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: const Icon(Icons.people),
-        title: Text(
-          _index == 0 ? 'Пользователи Supabase' : 'Пользователи Firebase',
-        ),
+        title: Text(_titles[_index]),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         actions: [
@@ -85,13 +105,14 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      // IndexedStack держит обе вкладки живыми:
+      // IndexedStack держит все вкладки живыми:
       // вход не сбрасывается при переключении между ними.
       body: IndexedStack(
         index: _index,
         children: [
           const SupabaseTab(),
           FirebaseTab(ready: widget.firebaseReady),
+          const LabsTab(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -103,6 +124,7 @@ class _HomeShellState extends State<HomeShell> {
             icon: Icon(Icons.local_fire_department),
             label: 'Firebase',
           ),
+          NavigationDestination(icon: Icon(Icons.school), label: 'Задания'),
         ],
       ),
     );

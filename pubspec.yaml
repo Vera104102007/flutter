@@ -43,6 +43,9 @@ dependencies:
   http: ^1.6.0
   web: ^1.1.2
   crypto: ^3.0.8
+  get: ^4.7.3
+  cloud_firestore: ^7.2.0
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +68,21 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Шрифт лежит внутри приложения, а не качается из интернета.
+  # Иначе Flutter тянет Roboto с fonts.gstatic.com, и там, где этот
+  # адрес заблокирован (блокировщик рекламы, фильтр DNS, строгий
+  # рабочий или школьный интернет), текст просто не рисуется:
+  # остаются пустые поля и кнопки без подписей.
+  # Файлы взяты из самого Flutter SDK, лицензия лежит рядом.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:

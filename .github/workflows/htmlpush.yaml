@@ -34,7 +34,10 @@ jobs:
         flutter-version: "3.47.4"
     - run: flutter pub get
     
-    - run: flutter build web --base-href /flutter/
+    # --no-web-resources-cdn кладёт движок CanvasKit рядом с сайтом,
+    # а не тянет его с gstatic.com: там, где этот адрес закрыт,
+    # приложение иначе не открывается вообще.
+    - run: flutter build web --base-href /flutter/ --no-web-resources-cdn
     
     - name: Check build
       run: |
